@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body {
+  background-color: #EDEAE0;
+  color: #1E1E1A;
+}
+
+body {
+  background-image: radial-gradient(#00000008 1px, transparent 1px);
+  background-size: 4px 4px;
+}
+
+/* Perforated tear edge along the bottom of a receipt slip */
+.perf-edge {
+  position: relative;
+}
+.perf-edge::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 10px;
+  background-image: radial-gradient(circle at 6px 0px, transparent 5px, #EDEAE0 5.5px);
+  background-size: 12px 10px;
+  background-repeat: repeat-x;
+}
+
+/* Barcode strip, purely decorative */
+.barcode {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  height: 28px;
+}
+.barcode span {
+  display: block;
+  width: 2px;
+  background: #1E1E1A;
+}
+
+@keyframes scan {
+  0% { transform: translateY(0%); opacity: 0.9; }
+  50% { opacity: 0.25; }
+  100% { transform: translateY(100%); opacity: 0.9; }
+}
+.scan-line {
+  animation: scan 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scan-line { animation: none; }
+}
